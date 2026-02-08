@@ -1,0 +1,2176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gardens - Premium gardening boxes for beginners and keen gardeners. Monthly deliveries across Europe, Asia and New Zealand.">
+    <title>Gardens - Premium Gardening Boxes & Expert Advice</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2d5016;
+            --secondary-color: #6b9440;
+            --accent-color: #f4a261;
+            --dark-green: #1a3a0f;
+            --light-green: #e8f3dc;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --border-color: #e0e0e0;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        /* Page Navigation */
+        .page-navigation {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 999;
+            background: var(--white);
+            padding: 1rem;
+            border-radius: 30px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .page-nav-item {
+            display: block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--border-color);
+            margin: 15px 0;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .page-nav-item:hover,
+        .page-nav-item.active {
+            background: var(--secondary-color);
+            transform: scale(1.3);
+        }
+
+        .page-nav-item .nav-tooltip {
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--dark-green);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .page-nav-item:hover .nav-tooltip {
+            opacity: 1;
+            right: 30px;
+        }
+
+        /* Scroll to Top Button */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--secondary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+            z-index: 998;
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .scroll-to-top:hover {
+            background: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        /* Header & Navigation */
+        .main-header {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            padding: 1rem 0;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .logo i {
+            color: var(--secondary-color);
+            font-size: 2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-dark);
+            font-weight: 500;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent-color);
+            color: var(--white);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .mobile-menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary-color);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        /* Hero Section with Slider */
+        .hero-section {
+            position: relative;
+            height: 600px;
+            overflow: hidden;
+        }
+
+        .hero-slider {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.7);
+        }
+
+        .slide-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: var(--white);
+            z-index: 2;
+            width: 90%;
+            max-width: 800px;
+        }
+
+        .slide-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1s ease;
+        }
+
+        .slide-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .cta-button:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.3);
+            border: none;
+            color: var(--white);
+            font-size: 2rem;
+            padding: 1rem 1.2rem;
+            cursor: pointer;
+            z-index: 10;
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+        }
+
+        .slider-btn:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .slider-btn.prev {
+            left: 20px;
+        }
+
+        .slider-btn.next {
+            right: 20px;
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .dot.active {
+            background: var(--white);
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+        }
+
+        /* Boxes Section */
+        .boxes-section {
+            padding: 5rem 0;
+            background: var(--light-gray);
+        }
+
+        .boxes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .box-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .box-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .box-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .box-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .box-card:hover .box-image img {
+            transform: scale(1.1);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent-color);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .badge.eco {
+            background: var(--secondary-color);
+        }
+
+        .badge.new {
+            background: #e74c3c;
+        }
+
+        .box-content {
+            padding: 2rem;
+        }
+
+        .box-content h3 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .description {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .features li {
+            padding: 0.5rem 0;
+            color: var(--text-dark);
+        }
+
+        .features i {
+            color: var(--secondary-color);
+            margin-right: 0.5rem;
+        }
+
+        .box-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            flex: 1;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--dark-green);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--light-green);
+            color: var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary-color);
+            color: var(--white);
+        }
+
+        /* Activities Section */
+        .activities-section {
+            padding: 5rem 0;
+        }
+
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .activity-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .activity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .activity-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--light-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            transition: var(--transition);
+        }
+
+        .activity-card:hover .activity-icon {
+            background: var(--secondary-color);
+        }
+
+        .activity-icon i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .activity-card:hover .activity-icon i {
+            color: var(--white);
+        }
+
+        .activity-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .activity-card p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .activity-link {
+            color: var(--secondary-color);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .activity-link:hover {
+            color: var(--primary-color);
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 5rem 0;
+            background: var(--light-green);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .lead {
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .about-image img {
+            border-radius: 15px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 5rem 0;
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .info-item i {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            margin-top: 0.3rem;
+        }
+
+        .info-item h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .info-item p {
+            color: var(--text-light);
+        }
+
+        .social-links h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background: var(--light-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background: var(--secondary-color);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+
+        .contact-form .btn-primary {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        .main-footer {
+            background: var(--dark-green);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            color: var(--light-green);
+        }
+
+        .footer-column p {
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column a,
+        .footer-link {
+            color: rgba(255, 255, 255, 0.8);
+            transition: var(--transition);
+        }
+
+        .footer-column a:hover,
+        .footer-link:hover {
+            color: var(--light-green);
+            padding-left: 5px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .footer-social a:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .cart-modal.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .cart-content {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 400px;
+            height: 100%;
+            background: var(--white);
+            box-shadow: -5px 0 20px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            animation: slideInRight 0.3s ease;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .cart-header h2 {
+            color: var(--primary-color);
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .close-cart:hover {
+            color: var(--primary-color);
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+
+        .empty-cart {
+            text-align: center;
+            color: var(--text-light);
+            padding: 3rem 0;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .cart-item-info h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-price {
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        .remove-item {
+            background: none;
+            border: none;
+            color: #e74c3c;
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin-left: auto;
+        }
+
+        .cart-footer {
+            padding: 1.5rem;
+            border-top: 2px solid var(--border-color);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 1rem;
+        }
+
+        /* Box Details Modal */
+        .box-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .box-modal.active {
+            display: flex;
+        }
+
+        .box-modal-content {
+            background: var(--white);
+            border-radius: 15px;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: scaleIn 0.3s ease;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--white);
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            box-shadow: var(--shadow);
+            z-index: 10;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            background: var(--light-gray);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 3rem;
+        }
+
+        /* Notification Toast */
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--secondary-color);
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transform: translateX(400px);
+            transition: var(--transition);
+            z-index: 3000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification i {
+            font-size: 1.5rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .page-navigation {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: var(--shadow);
+                transform: translateY(-100%);
+                opacity: 0;
+                pointer-events: none;
+                transition: var(--transition);
+            }
+
+            .nav-menu.active {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: all;
+            }
+
+            .slide-content h1 {
+                font-size: 2rem;
+            }
+
+            .slide-content p {
+                font-size: 1.1rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .boxes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .activities-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-content {
+                width: 100%;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .box-modal-content {
+                width: 95%;
+                margin: 20px;
+            }
+
+            .scroll-to-top {
+                bottom: 80px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .slide-content h1 {
+                font-size: 1.5rem;
+            }
+
+            .slider-btn {
+                padding: 0.5rem 0.8rem;
+                font-size: 1.5rem;
+            }
+
+            .box-actions {
+                flex-direction: column;
+            }
+        }
+
+        /* Accessibility */
+        a:focus,
+        button:focus,
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: 3px solid var(--accent-color);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Page Navigation -->
+    <nav class="page-navigation" aria-label="Page sections">
+        <a href="#home" class="page-nav-item" data-section="home">
+            <span class="nav-tooltip">Home</span>
+        </a>
+        <a href="#boxes" class="page-nav-item" data-section="boxes">
+            <span class="nav-tooltip">Our Boxes</span>
+        </a>
+        <a href="#activities" class="page-nav-item" data-section="activities">
+            <span class="nav-tooltip">Activities</span>
+        </a>
+        <a href="#about" class="page-nav-item" data-section="about">
+            <span class="nav-tooltip">About Us</span>
+        </a>
+        <a href="#contact" class="page-nav-item" data-section="contact">
+            <span class="nav-tooltip">Contact</span>
+        </a>
+    </nav>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Header & Navigation -->
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <div class="logo">
+                        <i class="fas fa-seedling"></i>
+                        <span>Gardens</span>
+                    </div>
+                    <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    <ul class="nav-menu">
+                        <li><a href="#home" class="nav-link active">Home</a></li>
+                        <li><a href="#boxes" class="nav-link">Our Boxes</a></li>
+                        <li><a href="#activities" class="nav-link">Activities</a></li>
+                        <li><a href="#about" class="nav-link">About Us</a></li>
+                        <li><a href="#contact" class="nav-link">Contact</a></li>
+                        <li><a href="#" class="cart-icon" id="cartIcon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section with Slideshow -->
+    <section id="home" class="hero-section">
+        <div class="hero-slider">
+            <div class="slide active">
+                <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1600&h=900&fit=crop" alt="Beautiful garden with fresh vegetables">
+                <div class="slide-content">
+                    <h1>Grow Your Own Paradise</h1>
+                    <p>Premium gardening boxes delivered to your door</p>
+                    <a href="#boxes" class="cta-button">Explore Our Boxes</a>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=1600&h=900&fit=crop" alt="Greenhouse with plants">
+                <div class="slide-content">
+                    <h1>Expert Gardening Advice</h1>
+                    <p>Monthly checklists, tips, and seasonal guidance</p>
+                    <a href="#activities" class="cta-button">Learn More</a>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1600&h=900&fit=crop" alt="Fresh harvested vegetables">
+                <div class="slide-content">
+                    <h1>Sustainable Growing</h1>
+                    <p>Wonky vegetables and organic seeds for eco-conscious gardeners</p>
+                    <a href="#boxes" class="cta-button">Start Growing</a>
+                </div>
+            </div>
+        </div>
+        <button class="slider-btn prev" aria-label="Previous slide">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="slider-btn next" aria-label="Next slide">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        <div class="slider-dots"></div>
+    </section>
+
+    <!-- Our Boxes Section -->
+    <section id="boxes" class="boxes-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Premium Gardening Boxes</h2>
+                <p>Choose the perfect box for your gardening journey</p>
+            </div>
+            <div class="boxes-grid">
+                <!-- Oddbox -->
+                <div class="box-card" data-box-id="oddbox">
+                    <div class="box-image">
+                        <img src="https://images.unsplash.com/photo-1597362925123-77861d3fbac7?w=600&h=400&fit=crop" alt="Oddbox - Wonky vegetables">
+                        <span class="badge">Popular</span>
+                    </div>
+                    <div class="box-content">
+                        <h3>Oddbox</h3>
+                        <p class="price">€15.99/week</p>
+                        <p class="description">Wonky vegetables rejected by supermarkets, delivered weekly with seeds and blog access.</p>
+                        <ul class="features">
+                            <li><i class="fas fa-check"></i> Weekly deliveries</li>
+                            <li><i class="fas fa-check"></i> Wonky vegetables</li>
+                            <li><i class="fas fa-check"></i> Vegetable seeds included</li>
+                            <li><i class="fas fa-check"></i> Access to gardening blog</li>
+                        </ul>
+                        <div class="box-actions">
+                            <button class="btn-primary view-details" data-box="oddbox">View Details</button>
+                            <button class="btn-secondary add-to-cart" data-box="oddbox" data-name="Oddbox" data-price="15.99">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flourish Box -->
+                <div class="box-card" data-box-id="flourish">
+                    <div class="box-image">
+                        <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=600&h=400&fit=crop" alt="Flourish Box - Seasonal seeds and tools">
+                        <span class="badge eco">Eco-Friendly</span>
+                    </div>
+                    <div class="box-content">
+                        <h3>Flourish</h3>
+                        <p class="price">€49.99/quarter</p>
+                        <p class="description">Quarterly box with seeds, seed trays, watering can, and handmade cruelty-free soap.</p>
+                        <ul class="features">
+                            <li><i class="fas fa-check"></i> Four boxes per year</li>
+                            <li><i class="fas fa-check"></i> Seeds with seed trays</li>
+                            <li><i class="fas fa-check"></i> Premium watering can</li>
+                            <li><i class="fas fa-check"></i> Handmade cruelty-free soap</li>
+                        </ul>
+                        <div class="box-actions">
+                            <button class="btn-primary view-details" data-box="flourish">View Details</button>
+                            <button class="btn-secondary add-to-cart" data-box="flourish" data-name="Flourish Box" data-price="49.99">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cottage Box -->
+                <div class="box-card" data-box-id="cottage">
+                    <div class="box-image">
+                        <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600&h=400&fit=crop" alt="Cottage Box - Wildflower seeds">
+                        <span class="badge new">New</span>
+                    </div>
+                    <div class="box-content">
+                        <h3>Cottage</h3>
+                        <p class="price">€29.99/month</p>
+                        <p class="description">Monthly box featuring wildflower seeds, educational fact cards, and gardening essentials.</p>
+                        <ul class="features">
+                            <li><i class="fas fa-check"></i> Monthly delivery</li>
+                            <li><i class="fas fa-check"></i> Wildflower seeds</li>
+                            <li><i class="fas fa-check"></i> Educational fact cards</li>
+                            <li><i class="fas fa-check"></i> Seed markers and twine</li>
+                        </ul>
+                        <div class="box-actions">
+                            <button class="btn-primary view-details" data-box="cottage">View Details</button>
+                            <button class="btn-secondary add-to-cart" data-box="cottage" data-name="Cottage Box" data-price="29.99">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom Box -->
+                <div class="box-card custom-box" data-box-id="custom">
+                    <div class="box-image">
+                        <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=600&h=400&fit=crop" alt="Custom Box - Corporate and gifts">
+                    </div>
+                    <div class="box-content">
+                        <h3>Custom Boxes</h3>
+                        <p class="price">Contact for pricing</p>
+                        <p class="description">Perfect for corporate subscriptions and special gifts. Tailored to your needs.</p>
+                        <ul class="features">
+                            <li><i class="fas fa-check"></i> Fully customizable</li>
+                            <li><i class="fas fa-check"></i> Corporate subscriptions</li>
+                            <li><i class="fas fa-check"></i> Gift options available</li>
+                            <li><i class="fas fa-check"></i> Flexible delivery schedule</li>
+                        </ul>
+                        <div class="box-actions">
+                            <a href="#contact" class="btn-primary">Contact Us</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section id="activities" class="activities-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Gardening Activities & Resources</h2>
+                <p>Expert advice and community engagement for all skill levels</p>
+            </div>
+            <div class="activities-grid">
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <h3>Open Gardens</h3>
+                    <p>Visit and explore beautiful community gardens. Learn from experienced gardeners and get inspired.</p>
+                    <a href="#contact" class="activity-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Monthly Checklist</h3>
+                    <p>Stay on track with seasonal tasks and maintenance schedules tailored to your region.</p>
+                    <a href="#contact" class="activity-link">Get Started <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Greenhouse Tips</h3>
+                    <p>Maximize your greenhouse potential with expert cultivation techniques and climate control.</p>
+                    <a href="#contact" class="activity-link">Read Tips <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Garden Maintenance</h3>
+                    <p>Professional advice on keeping your garden healthy and thriving year-round.</p>
+                    <a href="#contact" class="activity-link">View Guide <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Plant Diary</h3>
+                    <p>Track your garden's progress with our digital plant diary and progress notes system.</p>
+                    <a href="#contact" class="activity-link">Start Diary <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>Photo Competitions</h3>
+                    <p>Showcase your garden's beauty and win prizes in our seasonal photography competitions.</p>
+                    <a href="#contact" class="activity-link">Enter Now <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Seasonal Surveys</h3>
+                    <p>Share your gardening experiences and help improve our community resources.</p>
+                    <a href="#contact" class="activity-link">Take Survey <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Online Advice Talks</h3>
+                    <p>Join live Q&A sessions with gardening experts from around the world.</p>
+                    <a href="#contact" class="activity-link">Join Session <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About Gardens</h2>
+                    <p class="lead">We're passionate about making gardening accessible, sustainable, and enjoyable for everyone.</p>
+                    <p>Gardens is an international online company serving gardening enthusiasts across Europe, Asia, and New Zealand. We believe that everyone deserves access to quality gardening resources, whether you're just starting out or you're a seasoned green thumb.</p>
+                    <p>Our mission is to reduce food waste, promote sustainable growing practices, and build a global community of gardeners who share knowledge, inspiration, and their love for nature.</p>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <h3>10,000+</h3>
+                            <p>Happy Gardeners</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>3</h3>
+                            <p>Continents Served</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>50+</h3>
+                            <p>Box Varieties</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>100%</h3>
+                            <p>Eco-Friendly</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=800&h=600&fit=crop" alt="Happy gardener working in vegetable garden">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Get In Touch</h2>
+                <p>Have questions? We'd love to hear from you</p>
+            </div>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email Us</h4>
+                            <p>support@gardens.com</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Call Us</h4>
+                            <p>+44 20 1234 5678 (EU)</p>
+                            <p>+64 9 123 4567 (NZ)</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Business Hours</h4>
+                            <p>Mon-Fri: 9:00 AM - 6:00 PM</p>
+                            <p>Sat: 10:00 AM - 4:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <h4>Follow Us</h4>
+                        <div class="social-icons">
+                            <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Select a subject</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="boxes">Box Information</option>
+                            <option value="custom">Custom Box Request</option>
+                            <option value="support">Customer Support</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About Gardens</h3>
+                    <p>Premium gardening boxes and expert advice delivered across Europe, Asia, and New Zealand.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#boxes">Our Boxes</a></li>
+                        <li><a href="#activities">Activities</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#" class="footer-link">Gardening Blog</a></li>
+                        <li><a href="#" class="footer-link">Monthly Checklist</a></li>
+                        <li><a href="#" class="footer-link">Plant Diary</a></li>
+                        <li><a href="#" class="footer-link">FAQ</a></li>
+                        <li><a href="#" class="footer-link">Shipping Info</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#" class="footer-link">Privacy Policy</a></li>
+                        <li><a href="#" class="footer-link">Terms of Service</a></li>
+                        <li><a href="#" class="footer-link">Cookie Policy</a></li>
+                        <li><a href="#" class="footer-link">Refund Policy</a></li>
+                        <li><a href="#" class="footer-link">Accessibility</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Gardens. All rights reserved. | Designed for gardeners worldwide</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Shopping Cart</h2>
+                <button class="close-cart" id="closeCart" aria-label="Close cart">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <p class="empty-cart">Your cart is empty</p>
+            </div>
+            <div class="cart-footer" id="cartFooter" style="display: none;">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotal">€0.00</span>
+                </div>
+                <button class="btn-primary checkout-btn">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Box Details Modal -->
+    <div class="box-modal" id="boxModal">
+        <div class="box-modal-content">
+            <button class="close-modal" id="closeModal" aria-label="Close details">&times;</button>
+            <div class="modal-body" id="modalBody">
+                <!-- Content will be dynamically inserted -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">Item added to cart!</span>
+    </div>
+
+    <script>
+        // DOM Elements
+        const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const cartIcon = document.getElementById('cartIcon');
+        const cartModal = document.getElementById('cartModal');
+        const closeCart = document.getElementById('closeCart');
+        const cartItems = document.getElementById('cartItems');
+        const cartCount = document.getElementById('cartCount');
+        const cartTotal = document.getElementById('cartTotal');
+        const cartFooter = document.getElementById('cartFooter');
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+        const viewDetailsButtons = document.querySelectorAll('.view-details');
+        const boxModal = document.getElementById('boxModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalBody = document.getElementById('modalBody');
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notificationText');
+        const contactForm = document.getElementById('contactForm');
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+        const pageNavItems = document.querySelectorAll('.page-nav-item');
+
+        // Shopping Cart Data
+        let cart = JSON.parse(localStorage.getItem('gardensCart')) || [];
+
+        // Box Details Data
+        const boxDetails = {
+            oddbox: {
+                name: 'Oddbox',
+                price: '€15.99',
+                fullPrice: 15.99,
+                image: 'https://images.unsplash.com/photo-1597362925123-77861d3fbac7?w=800&h=600&fit=crop',
+                description: 'Make a difference while enjoying fresh, wonky vegetables that supermarkets reject. Perfect for eco-conscious gardeners who want to reduce food waste.',
+                features: [
+                    'Weekly deliveries of fresh, organic wonky vegetables',
+                    'Seasonal vegetable seeds to grow your own',
+                    'Exclusive access to our gardening blog with tips and recipes',
+                    'Support sustainable farming practices',
+                    'Reduce food waste by 50kg per year',
+                    'Free delivery across Europe, Asia, and New Zealand'
+                ],
+                specs: {
+                    'Delivery Frequency': 'Weekly',
+                    'Box Weight': '5-7kg',
+                    'Variety': '8-12 different vegetables',
+                    'Organic': 'Yes',
+                    'Subscription': 'Flexible - cancel anytime'
+                }
+            },
+            flourish: {
+                name: 'Flourish Box',
+                price: '€49.99',
+                fullPrice: 49.99,
+                image: 'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=800&h=600&fit=crop',
+                description: 'Everything you need to start your gardening journey. Quarterly boxes packed with premium seeds, tools, and eco-friendly products.',
+                features: [
+                    'Four seasonal boxes delivered throughout the year',
+                    'Premium quality seeds with detailed growing guides',
+                    'Professional seed trays and propagation equipment',
+                    'High-quality metal watering can (first box)',
+                    'Handmade cruelty-free soap from local artisans',
+                    'Access to exclusive online gardening workshops'
+                ],
+                specs: {
+                    'Delivery Frequency': 'Quarterly (4x per year)',
+                    'Seeds Included': '15-20 varieties per season',
+                    'Tools Included': 'Watering can, seed trays, markers',
+                    'Organic': 'Yes',
+                    'Gift Wrapping': 'Available on request'
+                }
+            },
+            cottage: {
+                name: 'Cottage Box',
+                price: '€29.99',
+                fullPrice: 29.99,
+                image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800&h=600&fit=crop',
+                description: 'Create your own wildflower paradise. Monthly deliveries of native wildflower seeds and gardening essentials for beautiful, bee-friendly gardens.',
+                features: [
+                    'Monthly wildflower seed collections',
+                    'Educational fact cards about native plants and pollinators',
+                    'Bamboo seed markers and natural jute twine',
+                    'Seasonal planting guides and growing calendars',
+                    'Support local biodiversity and pollinators',
+                    'Perfect for cottage gardens and natural spaces'
+                ],
+                specs: {
+                    'Delivery Frequency': 'Monthly',
+                    'Seed Coverage': 'Up to 10m² per box',
+                    'Native Species': 'Region-specific varieties',
+                    'Bloom Period': 'Spring through Autumn',
+                    'Bee-Friendly': 'Yes - certified pollinator-friendly'
+                }
+            }
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initSlider();
+            updateCartDisplay();
+            setupEventListeners();
+            setupSmoothScrolling();
+            setupFooterLinks();
+            setupPageNavigation();
+            setupScrollToTop();
+        });
+
+        // Hero Slider
+        function initSlider() {
+            const slides = document.querySelectorAll('.slide');
+            const dotsContainer = document.querySelector('.slider-dots');
+            const prevBtn = document.querySelector('.slider-btn.prev');
+            const nextBtn = document.querySelector('.slider-btn.next');
+            let currentSlide = 0;
+            let slideInterval;
+
+            // Create dots
+            slides.forEach((_, index) => {
+                const dot = document.createElement('div');
+                dot.classList.add('dot');
+                if (index === 0) dot.classList.add('active');
+                dot.addEventListener('click', () => goToSlide(index));
+                dotsContainer.appendChild(dot);
+            });
+
+            const dots = document.querySelectorAll('.dot');
+
+            function goToSlide(n) {
+                slides[currentSlide].classList.remove('active');
+                dots[currentSlide].classList.remove('active');
+                currentSlide = (n + slides.length) % slides.length;
+                slides[currentSlide].classList.add('active');
+                dots[currentSlide].classList.add('active');
+            }
+
+            function nextSlide() {
+                goToSlide(currentSlide + 1);
+            }
+
+            function prevSlide() {
+                goToSlide(currentSlide - 1);
+            }
+
+            function startAutoSlide() {
+                slideInterval = setInterval(nextSlide, 5000);
+            }
+
+            function stopAutoSlide() {
+                clearInterval(slideInterval);
+            }
+
+            prevBtn.addEventListener('click', () => {
+                prevSlide();
+                stopAutoSlide();
+                startAutoSlide();
+            });
+
+            nextBtn.addEventListener('click', () => {
+                nextSlide();
+                stopAutoSlide();
+                startAutoSlide();
+            });
+
+            startAutoSlide();
+        }
+
+        // Mobile Menu
+        mobileMenuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            
+            const spans = mobileMenuToggle.querySelectorAll('span');
+            spans[0].style.transform = navMenu.classList.contains('active') ? 
+                'rotate(45deg) translate(5px, 5px)' : '';
+            spans[1].style.opacity = navMenu.classList.contains('active') ? '0' : '1';
+            spans[2].style.transform = navMenu.classList.contains('active') ? 
+                'rotate(-45deg) translate(7px, -6px)' : '';
+        });
+
+        // Smooth Scrolling
+        function setupSmoothScrolling() {
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const href = link.getAttribute('href');
+                    if (href.startsWith('#')) {
+                        e.preventDefault();
+                        const targetId = href.substring(1);
+                        const targetSection = document.getElementById(targetId);
+                        
+                        if (targetSection) {
+                            targetSection.scrollIntoView({ behavior: 'smooth' });
+                            navLinks.forEach(l => l.classList.remove('active'));
+                            link.classList.add('active');
+                            navMenu.classList.remove('active');
+                        }
+                    }
+                });
+            });
+
+            // Update active link on scroll
+            window.addEventListener('scroll', () => {
+                let current = '';
+                const sections = document.querySelectorAll('section[id]');
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+
+                // Update page navigation
+                pageNavItems.forEach(item => {
+                    item.classList.remove('active');
+                    if (item.dataset.section === current) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        // Page Navigation
+        function setupPageNavigation() {
+            pageNavItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = item.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        targetSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        }
+
+        // Scroll to Top
+        function setupScrollToTop() {
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    scrollToTopBtn.classList.add('visible');
+                } else {
+                    scrollToTopBtn.classList.remove('visible');
+                }
+
+                // Add header shadow
+                const header = document.querySelector('.main-header');
+                if (window.scrollY > 100) {
+                    header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+                } else {
+                    header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+                }
+            });
+
+            scrollToTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        // Shopping Cart Functions
+        function setupEventListeners() {
+            cartIcon.addEventListener('click', openCart);
+            closeCart.addEventListener('click', closeCartModal);
+            
+            cartModal.addEventListener('click', (e) => {
+                if (e.target === cartModal) closeCartModal();
+            });
+
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const boxId = button.dataset.box;
+                    const boxName = button.dataset.name;
+                    const boxPrice = parseFloat(button.dataset.price);
+                    addToCart(boxId, boxName, boxPrice);
+                });
+            });
+
+            viewDetailsButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const boxId = button.dataset.box;
+                    showBoxDetails(boxId);
+                });
+            });
+
+            closeModal.addEventListener('click', closeBoxModal);
+            boxModal.addEventListener('click', (e) => {
+                if (e.target === boxModal) closeBoxModal();
+            });
+        }
+
+        function addToCart(id, name, price) {
+            const existingItem = cart.find(item => item.id === id);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ id, name, price, quantity: 1 });
+            }
+            
+            saveCart();
+            updateCartDisplay();
+            showNotification(`${name} added to cart!`);
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            saveCart();
+            updateCartDisplay();
+            showNotification('Item removed from cart');
+        }
+
+        function saveCart() {
+            localStorage.setItem('gardensCart', JSON.stringify(cart));
+        }
+
+        function updateCartDisplay() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="empty-cart">Your cart is empty</p>';
+                cartFooter.style.display = 'none';
+            } else {
+                let cartHTML = '';
+                let total = 0;
+
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    cartHTML += `
+                        <div class="cart-item">
+                            <div class="cart-item-info">
+                                <h4>${item.name}</h4>
+                                <p class="cart-item-price">€${item.price.toFixed(2)} x ${item.quantity}</p>
+                            </div>
+                            <button class="remove-item" data-id="${item.id}" aria-label="Remove ${item.name}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                });
+
+                cartItems.innerHTML = cartHTML;
+                cartTotal.textContent = `€${total.toFixed(2)}`;
+                cartFooter.style.display = 'block';
+
+                document.querySelectorAll('.remove-item').forEach(button => {
+                    button.addEventListener('click', () => {
+                        removeFromCart(button.dataset.id);
+                    });
+                });
+            }
+        }
+
+        function openCart() {
+            cartModal.classList.add('active');
+        }
+
+        function closeCartModal() {
+            cartModal.classList.remove('active');
+        }
+
+        // Box Details Modal
+        function showBoxDetails(boxId) {
+            const box = boxDetails[boxId];
+            if (!box) return;
+
+            let modalHTML = `
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start;">
+                    <div>
+                        <img src="${box.image}" alt="${box.name}" style="width: 100%; border-radius: 10px; margin-bottom: 1rem;">
+                        <h2 style="color: var(--primary-color); margin-bottom: 1rem;">${box.name}</h2>
+                        <p style="font-size: 2rem; color: var(--secondary-color); font-weight: bold; margin-bottom: 1rem;">${box.price}</p>
+                        <p style="color: var(--text-dark); line-height: 1.8; margin-bottom: 2rem;">${box.description}</p>
+                        <button class="btn-primary add-to-cart" data-box="${boxId}" data-name="${box.name}" data-price="${box.fullPrice}" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                    <div>
+                        <h3 style="color: var(--primary-color); margin-bottom: 1rem;">What's Included</h3>
+                        <ul style="list-style: none; margin-bottom: 2rem;">
+                            ${box.features.map(feature => `
+                                <li style="padding: 0.8rem 0; border-bottom: 1px solid var(--border-color); color: var(--text-dark);">
+                                    <i class="fas fa-check-circle" style="color: var(--secondary-color); margin-right: 0.5rem;"></i>
+                                    ${feature}
+                                </li>
+                            `).join('')}
+                        </ul>
+                        <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Specifications</h3>
+                        <table style="width: 100%; border-collapse: collapse;">
+                            ${Object.entries(box.specs).map(([key, value]) => `
+                                <tr style="border-bottom: 1px solid var(--border-color);">
+                                    <td style="padding: 0.8rem 0; font-weight: 600; color: var(--primary-color);">${key}</td>
+                                    <td style="padding: 0.8rem 0; color: var(--text-dark);">${value}</td>
+                                </tr>
+                            `).join('')}
+                        </table>
+                    </div>
+                </div>
+            `;
+
+            modalBody.innerHTML = modalHTML;
+            boxModal.classList.add('active');
+
+            const modalAddToCartBtn = modalBody.querySelector('.add-to-cart');
+            modalAddToCartBtn.addEventListener('click', () => {
+                addToCart(boxId, box.name, box.fullPrice);
+                closeBoxModal();
+            });
+        }
+
+        function closeBoxModal() {
+            boxModal.classList.remove('active');
+        }
+
+        // Notification System
+        function showNotification(message) {
+            notificationText.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Contact Form Handling
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value
+            };
+
+            if (!formData.name || !formData.email || !formData.subject || !formData.message) {
+                showNotification('Please fill in all required fields');
+                return;
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(formData.email)) {
+                showNotification('Please enter a valid email address');
+                return;
+            }
+
+            console.log('Form submitted:', formData);
+            showNotification('Thank you! Your message has been sent successfully.');
+            contactForm.reset();
+        });
+
+        // Footer Links Functionality
+        function setupFooterLinks() {
+            const footerLinks = document.querySelectorAll('.footer-link');
+            
+            footerLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const linkText = link.textContent;
+                    
+                    const messages = {
+                        'Gardening Blog': 'Our gardening blog is coming soon! Subscribe to our newsletter for updates.',
+                        'Monthly Checklist': 'Download our free monthly gardening checklist after subscribing to any box!',
+                        'Plant Diary': 'The plant diary feature will be available to all subscribers starting next month.',
+                        'FAQ': 'Have questions? Please contact us using the form above and we\'ll help you right away!',
+                        'Shipping Info': 'We ship to Europe, Asia, and New Zealand. Delivery times: 3-5 business days.',
+                        'Privacy Policy': 'We respect your privacy and protect your personal information.',
+                        'Terms of Service': 'View our complete terms of service on our main website.',
+                        'Cookie Policy': 'We use cookies to improve your experience.',
+                        'Refund Policy': '100% satisfaction guaranteed! Contact us within 30 days for a full refund.',
+                        'Accessibility': 'We\'re committed to making our website accessible to everyone.'
+                    };
+                    
+                    const message = messages[linkText] || 'This feature is coming soon!';
+                    showNotification(message);
+                });
+            });
+        }
+
+        // Activity Links
+        document.querySelectorAll('.activity-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const activityName = link.closest('.activity-card').querySelector('h3').textContent;
+                showNotification(`${activityName} - Join our community to access this feature!`);
+            });
+        });
+
+        // Checkout Button
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('checkout-btn')) {
+                if (cart.length > 0) {
+                    showNotification('Checkout feature coming soon! Your cart has been saved.');
+                } else {
+                    showNotification('Your cart is empty');
+                }
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (cartModal.classList.contains('active')) {
+                    closeCartModal();
+                }
+                if (boxModal.classList.contains('active')) {
+                    closeBoxModal();
+                }
+            }
+        });
+
+        console.log('Gardens website loaded successfully! 🌱');
+    </script>
+</body>
+</html>
